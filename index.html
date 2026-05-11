@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fitxa de treball — Urras (Adala)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0ede8;color:#1a1a1a;padding:24px 16px;}
+.ficha{max-width:1200px;margin:0 auto;background:#fff;border-radius:14px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.09);}
+
+/* HEADER */
+.header{margin-bottom:1.5rem;border-bottom:2px solid #1a1a1a;padding-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.header h1{font-size:21px;font-weight:600;}
+.header h1 em{font-weight:400;}
+.meta{display:flex;gap:1.2rem;margin-top:8px;flex-wrap:wrap;}
+.meta-field{display:flex;align-items:center;gap:7px;font-size:13px;color:#666;}
+.meta-input{border:none;border-bottom:1px solid #bbb;background:transparent;font-size:13px;color:#1a1a1a;padding:2px 4px;outline:none;font-family:inherit;width:160px;}
+.meta-input:focus{border-bottom-color:#4a6fa5;}
+.header-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn{font-size:12px;padding:7px 14px;border-radius:6px;border:1.5px solid #ccc;background:white;cursor:pointer;font-family:inherit;font-weight:500;color:#333;display:flex;align-items:center;gap:5px;transition:all .12s;white-space:nowrap;}
+.btn:hover{background:#f5f5f5;border-color:#aaa;}
+.btn.primary{background:#1a1a1a;color:white;border-color:#1a1a1a;}
+.btn.green{background:#2d6a10;color:white;border-color:#2d6a10;}
+.btn.green:hover{background:#235209;}
+
+/* SECTIONS */
+section{margin-bottom:1.75rem;}
+.section-title{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem;display:flex;align-items:center;gap:8px;}
+.section-title::after{content:'';flex:1;height:.5px;background:#e0e0e0;}
+.hint{font-size:11px;color:#aaa;margin-top:6px;}
+/* REFERENCE CARDS */
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ref-card{border:1px solid #e8e8e8;border-radius:10px;padding:14px 16px;background:#fafafa;}
+.ref-title{font-size:12px;font-weight:600;color:#444;margin-bottom:10px;}
+.ref-notes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.note-pill{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e0e8f0;border:1.5px solid #a0b8d0;font-size:12px;font-weight:700;color:#1a4060;}
+.note-pill.note-flat{background:#dde8f8;border-color:#90b0d8;color:#0a3060;}
+.note-pill.note-root{background:#2a5a9a;border-color:#1a3a7a;color:white;}
+.ref-chords{display:flex;gap:8px;flex-wrap:wrap;}
+.ref-chord{flex:1;min-width:90px;border-radius:8px;padding:10px 10px;text-align:center;border:1.5px solid #ddd;}
+.ref-chord-name{font-size:18px;font-weight:700;margin-bottom:4px;}
+.ref-chord-when{font-size:10px;color:#666;margin-bottom:4px;line-height:1.3;}
+.ref-chord-notes{font-size:11px;font-weight:500;opacity:.8;}
+.ref-chord.chord-fm{background:#efe0f8;border-color:#c0a0d8;color:#7030a0;}
+.ref-chord.chord-bbm{background:#fdf0d0;border-color:#e8c060;color:#a06000;}
+.ref-chord.chord-cm{background:#fefce0;border-color:#d4c030;color:#807000;}
+@media(max-width:600px){.ref-grid{grid-template-columns:1fr;}}
+
+/* ESTRUCTURA */
+.bloque-picker{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.picker-btn{font-size:11px;padding:4px 10px;border:1px solid #ccc;border-radius:4px;cursor:pointer;background:white;color:#555;font-family:inherit;}
+.picker-btn:hover{background:#f5f5f5;}
+.picker-btn.intro{background:#E6F1FB;border-color:#85B7EB;color:#0C447C;}
+.picker-btn.vers{background:#EAF3DE;border-color:#97C459;color:#3B6D11;}
+.picker-btn.tornada{background:#FAEEDA;border-color:#EF9F27;color:#633806;}
+.picker-btn.pont{background:#FBEAF0;border-color:#ED93B1;color:#72243E;}
+.picker-btn.outro{background:#F1EFE8;border-color:#B4B2A9;color:#444;}
+.picker-btn.tornada{background:#FAEEDA;border-color:#EF9F27;color:#633806;}
+.estructura-row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;}
+.bloque-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bloque-box{height:42px;min-width:58px;border:1.5px solid #ccc;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#f5f5f5;cursor:pointer;user-select:none;padding:0 8px;gap:4px;white-space:nowrap;}
+.bloque-box.intro{background:#E6F1FB;border-color:#85B7EB;color:#0C447C;}
+.bloque-box.vers{background:#EAF3DE;border-color:#97C459;color:#3B6D11;}
+.bloque-box.tornada{background:#FAEEDA;border-color:#EF9F27;color:#633806;}
+.bloque-box.pont{background:#FBEAF0;border-color:#ED93B1;color:#72243E;}
+.bloque-box.outro{background:#F1EFE8;border-color:#B4B2A9;color:#444;}
+.bloque-box.tornada{background:#FAEEDA;border-color:#EF9F27;color:#633806;}
+.bloque-dur{font-size:10px;font-weight:400;opacity:.65;}
+.bloque-label{font-size:10px;color:#aaa;}
+.add-bloque{width:58px;height:42px;border:1.5px dashed #ccc;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#aaa;font-size:22px;background:transparent;flex-shrink:0;}
+
+/* TRANSPORT */
+.transport{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.play-btn{display:flex;align-items:center;gap:7px;padding:7px 18px;border:1.5px solid #333;border-radius:6px;background:white;cursor:pointer;font-size:13px;font-family:inherit;font-weight:600;color:#1a1a1a;transition:all .12s;}
+.play-btn:hover{background:#f5f5f5;}
+.play-btn.playing{background:#4a6fa5;color:white;border-color:#4a6fa5;}
+.bpm-group{display:flex;align-items:center;gap:8px;font-size:13px;color:#666;}
+.bpm-input{width:56px;border:1px solid #ccc;border-radius:4px;padding:5px 6px;font-size:13px;text-align:center;background:white;color:#1a1a1a;font-family:inherit;outline:none;}
+.step-indicator{display:flex;gap:2px;flex-wrap:wrap;max-width:320px;}
+.step-dot{width:5px;height:5px;border-radius:50%;background:#ddd;transition:background .04s;}
+.step-dot.active{background:#4a6fa5;}
+.reset-btn{font-size:11px;color:#888;background:transparent;border:1px solid #ddd;border-radius:4px;padding:4px 10px;cursor:pointer;font-family:inherit;margin-left:auto;}
+.reset-btn:hover{color:#555;border-color:#bbb;}
+
+/* TABLE */
+.tracks-wrapper{overflow-x:auto;}
+.tracks-table{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed;}
+.tracks-table th,.tracks-table td{border:.5px solid #e0e0e0;}
+.tracks-table th{font-size:9px;font-weight:400;color:#aaa;padding:3px 1px;text-align:center;background:#fafafa;width:28px;}
+.tracks-table th.beat{font-weight:700;color:#222;font-size:10px;}
+.col-label{width:104px;min-width:104px;text-align:left!important;padding:0 6px!important;background:#fafafa;white-space:nowrap;overflow:hidden;}
+.bar-sep{border-left:2.5px solid #666!important;}
+.mid-sep{border-left:1.5px solid #bbb!important;}
+
+/* DRUM SEQ CELLS */
+.seq-cell{padding:2px;height:32px;width:28px;}
+.seq-btn{width:100%;height:100%;border:none;background:#e8e8e8;cursor:pointer;border-radius:3px;transition:background .07s;display:block;}
+.seq-btn:hover{background:#d2d2d2;}
+.seq-btn.on.hihat{background:#444;}
+.seq-btn.on.snare{background:#7a3010;}
+.seq-btn.on.kick{background:#2a5a9a;}
+.seq-cell.playing .seq-btn:not(.on){background:#bdd0e8;}
+.seq-cell.playing .seq-btn.on.hihat{background:#666;}
+.seq-cell.playing .seq-btn.on.snare{background:#9a4020;}
+.seq-cell.playing .seq-btn.on.kick{background:#3a6ab0;}
+
+/* ROW LABELS */
+.row-label{font-size:11px;font-weight:700;padding:0 6px;background:#fafafa;white-space:nowrap;vertical-align:middle;text-align:left;}
+.row-label svg{display:inline-block;vertical-align:middle;margin-right:4px;}
+.row-label.hihat{color:#444;}
+.row-label.snare{color:#7a3010;}
+.row-label.kick{color:#2a5a9a;}
+.row-label.chord{color:#1a4a8a;}
+.row-label.bass{color:#6b3a1a;}
+
+/* CHORD/BASS BLOCK ROWS */
+.block-row-td{padding:0;height:34px;position:relative;cursor:pointer;user-select:none;}
+/* empty cell */
+.block-row-td.empty{background:#fafafa;}
+.block-row-td.empty:hover{background:#eff4ff;}
+/* filled block: the colored span covers the cell */
+.block-row-td.filled{background:transparent;padding:0;}
+.block-span{
+  display:flex;align-items:center;justify-content:center;
+  height:100%;width:100%;
+  font-size:12px;font-weight:700;
+  border-radius:2px;
+  position:relative;
+  overflow:hidden;
+  cursor:default;
+}
+/* drag handle on right edge */
+.block-span::after{
+  content:'';
+  position:absolute;right:0;top:0;bottom:0;width:8px;
+  background:rgba(0,0,0,.12);
+  cursor:col-resize;
+  border-radius:0 2px 2px 0;
+}
+/* chord colors from image */
+.chord-fm  {background:#e8d8f0;color:#8b4aac;border:1.5px solid #c0a0d8;}
+.chord-bbm {background:#fce8c0;color:#c87800;border:1.5px solid #e8c060;}
+.chord-cm  {background:#fdf0b0;color:#a89000;border:1.5px solid #d4c030;}
+/* generic chord/bass color for custom entries */
+.chord-custom{background:#d8e8ff;color:#1a4a8a;border:1.5px solid #90b8e8;}
+.bass-custom{background:#f0e0c8;color:#6b3a1a;border:1.5px solid #c0906040;}
+
+/* currently-playing column highlight for block rows */
+.block-row-td.playing-col{background:#dde8f8!important;}
+
+/* divider */
+.divider-row td{height:4px;background:#f2f2f2;border:none;}
+
+/* EFECTES */
+.efectes-note{font-size:12px;color:#555;background:#fffbf0;border:1px solid #f0e0a0;border-radius:6px;padding:9px 13px;margin-bottom:10px;line-height:1.6;}
+.efectes-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.efecte-card{border:1px solid #e0e0e0;border-radius:8px;padding:12px 14px;}
+.efecte-name{font-size:12px;font-weight:700;color:#444;margin-bottom:8px;}
+.efecte-fields{display:flex;flex-direction:column;gap:7px;}
+.efecte-row{display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa;}
+.efecte-row input{border:none;border-bottom:1px solid #e0e0e0;background:transparent;font-size:12px;color:#1a1a1a;font-family:inherit;outline:none;flex:1;padding:2px;}
+.efecte-row input:focus{border-bottom-color:#4a6fa5;}
+
+.notes-area{width:100%;min-height:80px;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px;font-size:13px;color:#1a1a1a;font-family:inherit;background:white;resize:vertical;line-height:1.6;}
+.notes-area:focus{outline:none;border-color:#4a6fa5;}
+
+.lliurament-area{background:#f5f5f0;border:1px solid #ddd;border-radius:8px;padding:14px 16px;}
+.lliurament-area p{font-size:13px;color:#555;margin-bottom:12px;line-height:1.6;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:white;border-radius:12px;padding:24px 28px;width:360px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:18px;}
+.modal-fields{display:flex;flex-direction:column;gap:14px;margin-bottom:22px;}
+.modal-label{font-size:12px;color:#666;margin-bottom:5px;display:block;font-weight:500;}
+.modal-input,.modal-select{width:100%;border:1px solid #ccc;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;outline:none;background:white;color:#1a1a1a;}
+.modal-input:focus,.modal-select:focus{border-color:#4a6fa5;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+
+@media(max-width:600px){.ficha{padding:16px;}.efectes-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="ficha">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <h1>Fitxa de treball · <em>Urras</em> — Adala</h1>
+    <div class="meta">
+      <div class="meta-field">Grup: <input class="meta-input" id="inp-grup" placeholder="Nom del grup..."/></div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="saveData()">💾 Guardar</button>
+    <button class="btn" onclick="loadData()">📂 Obrir</button>
+    <button class="btn green" onclick="exportar()">📤 Lliurar</button>
+  </div>
+</div>
+
+<!-- ESTRUCTURA -->
+<section>
+  <div class="section-title">Estructura de la cançó</div>
+  <div class="bloque-picker">
+    <span style="font-size:11px;color:#aaa">Afegir:</span>
+    <button class="picker-btn intro"  onclick="openModal('Intro','intro')">Intro</button>
+    <button class="picker-btn vers"   onclick="openModal('Vers','vers')">Vers</button>
+    <button class="picker-btn tornada" onclick="openModal('Tornada','tornada')">Tornada</button>
+    <button class="picker-btn pont"   onclick="openModal('Pont','pont')">Pont</button>
+    <button class="picker-btn outro"  onclick="openModal('Outro','outro')">Outro</button>
+    <button class="picker-btn"        onclick="openModal('','')">Personalitzar…</button>
+  </div>
+  <div class="estructura-row" id="estructura-grid"></div>
+  <p class="hint">Clic sobre un bloc per eliminar-lo.</p>
+</section>
+
+<!-- REFERÈNCIA ESCALA + ACORDS -->
+<section>
+  <div class="section-title">Referència musical</div>
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-title">🎵 Escala de Fa menor (F menor natural)</div>
+      <div class="ref-notes">
+        <span class="note-pill">F</span>
+        <span class="note-pill">G</span>
+        <span class="note-pill note-flat">A♭</span>
+        <span class="note-pill">B♭</span>
+        <span class="note-pill">C</span>
+        <span class="note-pill note-flat">D♭</span>
+        <span class="note-pill note-flat">E♭</span>
+        <span class="note-pill note-root">F</span>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-title">🎹 Acords del patró</div>
+      <div class="ref-chords">
+        <div class="ref-chord chord-fm">
+          <div class="ref-chord-name">Fm</div>
+          <div class="ref-chord-when">Compàs 1 (tot)</div>
+          <div class="ref-chord-notes">F · A♭ · C</div>
+        </div>
+        <div class="ref-chord chord-bbm">
+          <div class="ref-chord-name">Bbm</div>
+          <div class="ref-chord-when">Compàs 2 · pulsos 1 i 2</div>
+          <div class="ref-chord-notes">B♭ · D♭ · F</div>
+        </div>
+        <div class="ref-chord chord-cm">
+          <div class="ref-chord-name">Cm</div>
+          <div class="ref-chord-when">Compàs 2 · pulsos 3 i 4</div>
+          <div class="ref-chord-notes">C · E♭ · G</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEQUENCIADOR -->
+<section>
+  <div class="section-title">Seqüenciador — 2 compassos · 32 semicorxeres</div>
+  <div class="transport">
+    <button class="play-btn" id="play-btn" onclick="togglePlay()">
+      <span id="play-icon">▶</span> <span id="play-label">Play</span>
+    </button>
+    <div class="bpm-group">BPM <input class="bpm-input" id="bpm-input" type="number" value="95" min="40" max="200"/></div>
+    <div class="step-indicator" id="step-indicator"></div>
+    <button class="reset-btn" onclick="resetAll()">Reiniciar bateria</button>
+  </div>
+  <div class="tracks-wrapper">
+    <table class="tracks-table" id="tracks-table">
+      <thead><tr id="head-row"><th class="col-label" style="font-size:9px;color:#aaa;font-weight:400;padding:3px 6px;"></th></tr></thead>
+      <tbody id="tracks-body"></tbody>
+    </table>
+  </div>
+  <p class="hint" style="margin-top:6px">
+    <strong>Bateria:</strong> clic per activar/desactivar. &nbsp;
+    <strong>Acords / Baix:</strong> clic a una cel·la buida per escriure un acord (ex: <em>Fm</em>, <em>Bbm</em>); arrossega la vora dreta del bloc per allargar-lo. Clic dret per esborrar.
+  </p>
+</section>
+
+<!-- EFECTES -->
+<section>
+  <div class="section-title">Efectes globals (acords i baix — sense bateria)</div>
+  <div class="efectes-note">
+    Descriu com fas servir cada efecte. S'apliquen globalment a tots els instruments menys la bateria.<br>
+    <strong>⚠️ Per poder aplicar els efectes, prem <kbd style="background:#eee;border:1px solid #ccc;border-radius:3px;padding:1px 6px;font-size:11px">Shift</kbd> + <kbd style="background:#eee;border:1px solid #ccc;border-radius:3px;padding:1px 6px;font-size:11px">Device</kbd> a l'APC.</strong>
+  </div>
+  <div class="efectes-grid">
+    <div class="efecte-card">
+      <div class="efecte-name">⬇ Filtre passa baixos (LPF)</div>
+      <div class="efecte-fields">
+        <div class="efecte-row">Moment / secció <input id="lpf-moment" placeholder="ex: intro, final del vers..."/></div>
+        <div class="efecte-row">Observació <input id="lpf-obs" placeholder="efecte aconseguit..."/></div>
+      </div>
+    </div>
+    <div class="efecte-card">
+      <div class="efecte-name">⬆ Filtre passa alts (HPF)</div>
+      <div class="efecte-fields">
+        <div class="efecte-row">Moment / secció <input id="hpf-moment" placeholder="ex: estribillo, pont..."/></div>
+        <div class="efecte-row">Observació <input id="hpf-obs" placeholder="efecte aconseguit..."/></div>
+      </div>
+    </div>
+    <div class="efecte-card">
+      <div class="efecte-name">↩ Delay</div>
+      <div class="efecte-fields">
+        <div class="efecte-row">Moment / secció <input id="delay-moment" placeholder="..."/></div>
+        <div class="efecte-row">Observació <input id="delay-obs" placeholder="..."/></div>
+      </div>
+    </div>
+    <div class="efecte-card">
+      <div class="efecte-name">〜 Reverb</div>
+      <div class="efecte-fields">
+        <div class="efecte-row">Moment / secció <input id="reverb-moment" placeholder="..."/></div>
+        <div class="efecte-row">Observació <input id="reverb-obs" placeholder="..."/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Notes i observacions del grup</div>
+  <textarea class="notes-area" id="notes-area" placeholder="Conclusions, decisions creatives, dificultats trobades..."></textarea>
+</section>
+
+<section>
+  <div class="section-title">Lliurament al professor</div>
+  <div class="lliurament-area">
+    <p>Quan acabeu, feu clic a <strong>Generar fitxer de lliurament</strong>. Podeu guardar el progrés amb 💾 i reprendre-ho un altre dia amb 📂.</p>
+    <button class="btn green" onclick="exportar()" style="font-size:13px;padding:9px 20px;">📤 Generar fitxer de lliurament</button>
+  </div>
+</section>
+</div>
+
+<!-- MODAL ESTRUCTURA -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Afegir secció</h3>
+    <div class="modal-fields">
+      <div>
+        <label class="modal-label">Nom de la secció</label>
+        <input class="modal-input" id="modal-name" placeholder="ex: Vers, Estribillo, Rap..."/>
+      </div>
+      <div>
+        <label class="modal-label">Durada (múltiple de 4 compassos)</label>
+        <select class="modal-select" id="modal-dur">
+          <option value="4">4 compassos</option>
+          <option value="8" selected>8 compassos</option>
+          <option value="16">16 compassos</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancel·lar</button>
+      <button class="btn primary" onclick="confirmModal()">Afegir</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHORD INPUT MODAL -->
+<div class="modal-bg" id="chord-modal-bg">
+  <div class="modal" style="width:280px;">
+    <h3 id="chord-modal-title">Afegir acord</h3>
+    <div class="modal-fields">
+      <div>
+        <label class="modal-label">Nom de l'acord o nota</label>
+        <input class="modal-input" id="chord-modal-input" placeholder="ex: Fm, Bbm, C, Bb..."/>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeChordModal()">Cancel·lar</button>
+      <button class="btn primary" onclick="confirmChordModal()">Afegir</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept=".json" style="display:none" onchange="onFileLoad(event)"/>
+
+<script>
+/* ══════════════════════════════════════
+   CONSTANTS
+══════════════════════════════════════ */
+const STEPS = 32;
+
+// Labels: compàs 1 → 1,1.2,1.3,1.4 ... compàs 2 → 2,2.2,2.3,2.4 ...
+// Step index mapping: step 0=beat1, 1=1.2, 2=1.3, 3=1.4, 4=beat2, 5=2.2, 6=2.3, 7=2.4
+// (within compàs 1: steps 0-15, compàs 2: steps 16-31)
+function stepLabel(s) {
+  // Bar 1: beat 1→"1", beat 2→"1.2", beat 3→"1.3", beat 4→"1.4"
+  // Bar 2: beat 1→"2", beat 2→"2.2", beat 3→"2.3", beat 4→"2.4"
+  // Each beat = 4 semicorxeres; only the first gets a label.
+  const bar  = Math.floor(s / 16);
+  const pos  = s % 16;
+  const beat = Math.floor(pos / 4) + 1;
+  const sub  = pos % 4;
+  if (sub !== 0) return '';
+  const barN = bar + 1;
+  return beat === 1 ? String(barN) : barN + '.' + beat;
+}
+
+const DRUM_ROWS = [
+  {id:'hihat', cls:'hihat', icon:`<svg width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Hi-hat: two cymbals stacked -->
+    <ellipse cx="18" cy="11" rx="14" ry="4" fill="#555" opacity=".9"/>
+    <ellipse cx="18" cy="11" rx="14" ry="4" fill="none" stroke="#222" stroke-width="1.2"/>
+    <ellipse cx="18" cy="15" rx="14" ry="4" fill="#444" opacity=".85"/>
+    <ellipse cx="18" cy="15" rx="14" ry="4" fill="none" stroke="#222" stroke-width="1.2"/>
+    <line x1="18" y1="15" x2="18" y2="34" stroke="#777" stroke-width="1.5"/>
+    <ellipse cx="18" cy="34" rx="3" ry="1.5" fill="#999"/>
+  </svg>`},
+  {id:'snare', cls:'snare', icon:`<svg width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Snare drum -->
+    <ellipse cx="18" cy="10" rx="14" ry="5" fill="#b05030" opacity=".9"/>
+    <ellipse cx="18" cy="10" rx="14" ry="5" fill="none" stroke="#7a3010" stroke-width="1.5"/>
+    <rect x="4" y="10" width="28" height="14" rx="0" fill="#c86040"/>
+    <ellipse cx="18" cy="24" rx="14" ry="5" fill="#b05030"/>
+    <ellipse cx="18" cy="24" rx="14" ry="5" fill="none" stroke="#7a3010" stroke-width="1.5"/>
+    <!-- snare wires -->
+    <line x1="7" y1="24" x2="7" y2="26" stroke="#aaa" stroke-width=".8"/>
+    <line x1="11" y1="24" x2="11" y2="26.5" stroke="#aaa" stroke-width=".8"/>
+    <line x1="15" y1="24" x2="15" y2="27" stroke="#aaa" stroke-width=".8"/>
+    <line x1="19" y1="24" x2="19" y2="27" stroke="#aaa" stroke-width=".8"/>
+    <line x1="23" y1="24" x2="23" y2="26.5" stroke="#aaa" stroke-width=".8"/>
+    <line x1="27" y1="24" x2="27" y2="26" stroke="#aaa" stroke-width=".8"/>
+  </svg>`},
+  {id:'kick',  cls:'kick',  icon:`<svg width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Bass drum (kick) side view -->
+    <ellipse cx="18" cy="18" rx="14" ry="14" fill="#2a5a9a" opacity=".85"/>
+    <ellipse cx="18" cy="18" rx="14" ry="14" fill="none" stroke="#1a3a7a" stroke-width="2"/>
+    <ellipse cx="18" cy="18" rx="9" ry="9" fill="none" stroke="#1a3a7a" stroke-width="1" opacity=".5"/>
+    <ellipse cx="18" cy="18" rx="4" ry="4" fill="#1a3a7a" opacity=".4"/>
+  </svg>`},
+];
+
+/* chord/bass blocks: array of {start, end(exclusive), name, colorClass, rowId} */
+// rowId: 'chord' or 'bass'
+// colorClass: chord-fm | chord-bbm | chord-cm | chord-custom | bass-custom
+function chordColorClass(name) {
+  if (!name) return 'chord-custom';
+  const n = name.trim().toLowerCase();
+  if (n === 'fm')  return 'chord-fm';
+  if (n === 'bbm') return 'chord-bbm';
+  if (n === 'cm')  return 'chord-cm';
+  return 'chord-custom';
+}
+function bassColorClass(name) { return 'bass-custom'; }
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let seqState = {};
+DRUM_ROWS.forEach(r => { seqState[r.id] = new Array(STEPS).fill(false); });
+
+// blocks[rowId] = array of {start, end, name}  (end exclusive, so block covers [start,end))
+let blocks = {
+  chord: [
+    {start:0,  end:16, name:'Fm'},   // bar1: steps 0-15
+    {start:16, end:24, name:'Bbm'},  // bar2 beats 1-2: steps 16-23
+    {start:24, end:32, name:'Cm'},   // bar2 beats 3-4: steps 24-31
+  ],
+  bass: [
+    {start:0,  end:16, name:'F'},
+    {start:16, end:24, name:'Bb'},
+    {start:24, end:32, name:'C'},
+  ]
+};
+
+let currentStep = -1, isPlaying = false, schedulerId = null;
+
+/* ══════════════════════════════════════
+   AUDIO
+══════════════════════════════════════ */
+const SEMIS = {'C':0,'C#':1,'Db':1,'D':2,'D#':3,'Eb':3,'E':4,'F':5,'F#':6,'Gb':6,'G':7,'G#':8,'Ab':8,'A':9,'A#':10,'Bb':10,'B':11};
+function midiToFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function parseChord(s){
+  if(!s)return null;
+  const cap=s.trim().charAt(0).toUpperCase()+s.trim().slice(1);
+  const m=cap.match(/^([A-G][#b]?)(m?)$/);
+  if(!m)return null;
+  const root=SEMIS[m[1]]; if(root===undefined)return null;
+  const minor=m[2]==='m';
+  const iv=minor?[0,3,7]:[0,4,7];
+  return {chordMidi:iv.map(i=>root+i+60), bassMidi:root+36};
+}
+let audioCtx=null;
+function getCtx(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function playOsc(freq,t,dur,type,vol){
+  const ctx=getCtx();
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.015);
+  g.gain.setValueAtTime(vol,t+dur*0.75);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t);o.stop(t+dur+0.05);
+}
+function playChordAudio(name,t,dur){
+  const r=parseChord(name);if(!r)return;
+  r.chordMidi.forEach(m=>playOsc(midiToFreq(m),t,dur,'square',0.05));
+}
+function playBassAudio(name,t,dur){
+  const r=parseChord(name);if(!r)return;
+  playOsc(midiToFreq(r.bassMidi),t,dur,'sine',0.3);
+}
+function playKick(ctx,t){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);
+  g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+  o.start(t);o.stop(t+0.32);
+}
+function playSnare(ctx,t){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*0.15,ctx.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ctx.createBufferSource();n.buffer=buf;
+  const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=1200;
+  const g=ctx.createGain();n.connect(f);f.connect(g);g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+  n.start(t);n.stop(t+0.16);
+  const o=ctx.createOscillator(),g2=ctx.createGain();
+  o.connect(g2);g2.connect(ctx.destination);o.frequency.value=190;
+  g2.gain.setValueAtTime(0.4,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+  o.start(t);o.stop(t+0.08);
+}
+function playHihat(ctx,t){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*0.04,ctx.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ctx.createBufferSource();n.buffer=buf;
+  const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=10000;f.Q.value=0.5;
+  const g=ctx.createGain();n.connect(f);f.connect(g);g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.04);
+  n.start(t);n.stop(t+0.05);
+}
+
+/* ══════════════════════════════════════
+   SEQUENCER ENGINE
+══════════════════════════════════════ */
+function getStepDur(){
+  const bpm=parseInt(document.getElementById('bpm-input').value)||95;
+  return (60/bpm)/4; // semicorxera
+}
+
+function blockAt(rowId,step){
+  return (blocks[rowId]||[]).find(b=>step>=b.start&&step<b.end)||null;
+}
+
+function fireStep(step){
+  const ctx=getCtx();const now=ctx.currentTime;
+  if(seqState.kick[step]) playKick(ctx,now);
+  if(seqState.snare[step])playSnare(ctx,now);
+  if(seqState.hihat[step])playHihat(ctx,now);
+  const dur=getStepDur()*0.92;
+  const cb=blockAt('chord',step);
+  const bb=blockAt('bass',step);
+  // Only play on the first step of each block (avoid re-triggering on held steps)
+  if(cb&&step===cb.start) playChordAudio(cb.name,now,getStepDur()*(cb.end-cb.start)*0.95);
+  if(bb&&step===bb.start) playBassAudio(bb.name,now,getStepDur()*(bb.end-bb.start)*0.95);
+}
+
+function advanceStep(){
+  const prev=currentStep;
+  currentStep=(currentStep+1)%STEPS;
+  fireStep(currentStep);
+  // unhighlight prev
+  if(prev>=0){
+    document.querySelectorAll(`.scol-${prev}`).forEach(c=>c.classList.remove('playing','playing-col'));
+    const pd=document.querySelector(`.step-dot[data-s="${prev}"]`);
+    if(pd)pd.classList.remove('active');
+  }
+  // highlight current
+  document.querySelectorAll(`.scol-${currentStep}`).forEach(c=>c.classList.add('playing','playing-col'));
+  const cd=document.querySelector(`.step-dot[data-s="${currentStep}"]`);
+  if(cd)cd.classList.add('active');
+}
+
+function togglePlay(){
+  const btn=document.getElementById('play-btn');
+  if(isPlaying){
+    clearInterval(schedulerId);
+    isPlaying=false;currentStep=-1;
+    for(let s=0;s<STEPS;s++)
+      document.querySelectorAll(`.scol-${s}`).forEach(c=>c.classList.remove('playing','playing-col'));
+    document.querySelectorAll('.step-dot').forEach(d=>d.classList.remove('active'));
+    btn.classList.remove('playing');
+    document.getElementById('play-icon').textContent='▶';
+    document.getElementById('play-label').textContent='Play';
+  } else {
+    const bpm=parseInt(document.getElementById('bpm-input').value)||95;
+    const stepMs=(60000/bpm)/4;
+    isPlaying=true;currentStep=-1;
+    advanceStep();
+    schedulerId=setInterval(advanceStep,stepMs);
+    btn.classList.add('playing');
+    document.getElementById('play-icon').textContent='■';
+    document.getElementById('play-label').textContent='Stop';
+  }
+}
+
+function resetAll(){
+  if(isPlaying)togglePlay();
+  DRUM_ROWS.forEach(r=>{seqState[r.id]=new Array(STEPS).fill(false);});
+  document.querySelectorAll('.seq-btn').forEach(b=>{b.className='seq-btn';});
+}
+
+function toggleStep(inst,step){
+  seqState[inst][step]=!seqState[inst][step];
+  const btn=document.querySelector(`button[data-inst="${inst}"][data-step="${step}"]`);
+  const row=DRUM_ROWS.find(r=>r.id===inst);
+  if(seqState[inst][step])btn.classList.add('on',row.cls);
+  else btn.classList.remove('on',row.cls);
+}
+
+/* ══════════════════════════════════════
+   TABLE BUILD
+══════════════════════════════════════ */
+function buildTable(){
+  const hr=document.getElementById('head-row');
+  for(let s=0;s<STEPS;s++){
+    const th=document.createElement('th');
+    const lbl=stepLabel(s);
+    th.textContent=lbl;
+    const pos=s%16;
+    // bar separator at start of bar2
+    if(s===16)th.classList.add('bar-sep');
+    // beat separator every 4 steps (within bar), but not at bar sep
+    else if(s>0&&pos>0&&pos%4===0)th.classList.add('mid-sep');
+    // bold on main beats
+    if(pos%4===0)th.classList.add('beat');
+    th.style.minWidth='26px';th.style.width='26px';
+    hr.appendChild(th);
+  }
+
+  const tbody=document.getElementById('tracks-body');
+
+  // Drum rows
+  DRUM_ROWS.forEach(row=>{
+    const tr=document.createElement('tr');
+    let html=`<td class="col-label row-label ${row.cls}">${row.icon}</td>`;
+    for(let s=0;s<STEPS;s++){
+      const sep=s===16?' bar-sep':s>0&&s%4===0&&s%16!==0?' mid-sep':'';
+      html+=`<td class="seq-cell scol-${s}${sep}"><button class="seq-btn" data-inst="${row.id}" data-step="${s}" onclick="toggleStep('${row.id}',${s})"></button></td>`;
+    }
+    tr.innerHTML=html;
+    tbody.appendChild(tr);
+  });
+
+  // Divider
+  const div=document.createElement('tr');
+  div.className='divider-row';
+  div.innerHTML=`<td colspan="${STEPS+1}"></td>`;
+  tbody.appendChild(div);
+
+  // Chord and bass rows
+  ['chord','bass'].forEach(rowId=>{
+    const tr=document.createElement('tr');
+    tr.id=`blockrow-${rowId}`;
+    const lbl=rowId==='chord'?'Acords':'Baix';
+    let html=`<td class="col-label row-label ${rowId}">${lbl}</td>`;
+    for(let s=0;s<STEPS;s++){
+      const sep=s===16?' bar-sep':s>0&&s%4===0&&s%16!==0?' mid-sep':'';
+      html+=`<td class="block-row-td empty scol-${s}${sep}" data-row="${rowId}" data-step="${s}" id="brtd-${rowId}-${s}"></td>`;
+    }
+    tr.innerHTML=html;
+    tbody.appendChild(tr);
+  });
+
+  // Attach events to block row cells
+  ['chord','bass'].forEach(rowId=>{
+    for(let s=0;s<STEPS;s++){
+      const td=document.getElementById(`brtd-${rowId}-${s}`);
+      td.addEventListener('click',e=>{
+        if(e.target.closest('.block-drag-handle'))return;
+        const b=blockAt(rowId,s);
+        if(b){
+          // click on existing block with no drag — ignore (drag handles it)
+          return;
+        }
+        // open chord input modal
+        openChordModal(rowId,s);
+      });
+      td.addEventListener('contextmenu',e=>{
+        e.preventDefault();
+        const b=blockAt(rowId,s);
+        if(b){removeBlock(rowId,b);renderBlocksSimple();}
+      });
+    }
+  });
+}
+
+/* ══════════════════════════════════════
+   BLOCK RENDERING & DRAG
+══════════════════════════════════════ */
+function renderBlocks(){
+  ['chord','bass'].forEach(rowId=>{
+    // Reset all cells
+    for(let s=0;s<STEPS;s++){
+      const td=document.getElementById(`brtd-${rowId}-${s}`);
+      if(td){td.className=td.className.replace(/\bfilled\b/g,'').trim();td.classList.add('empty');td.innerHTML='';}
+    }
+    // Render each block using colspan
+    (blocks[rowId]||[]).forEach(block=>{
+      const startTd=document.getElementById(`brtd-${rowId}-${block.start}`);
+      if(!startTd)return;
+      const len=block.end-block.start;
+      // Mark cells as filled (for CSS), hide non-start cells via colspan trick is complex in existing table
+      // Instead: make the start cell relative-positioned and use absolute overlay
+      startTd.classList.remove('empty');startTd.classList.add('filled');
+      // Calculate pixel width = len cells
+      // We use a different approach: span via a div that overlaps subsequent cells
+      const colorCls=rowId==='chord'?chordColorClass(block.name):bassColorClass(block.name);
+      const span=document.createElement('div');
+      span.className=`block-span ${colorCls}`;
+      span.dataset.row=rowId;
+      span.dataset.start=block.start;
+      span.dataset.end=block.end;
+      span.textContent=block.name;
+      // The span will be sized to cover multiple cells via JS after render
+      startTd.appendChild(span);
+      // Mark intermediate cells as filled (no content)
+      for(let s=block.start+1;s<block.end;s++){
+        const td=document.getElementById(`brtd-${rowId}-${s}`);
+        if(td){td.classList.remove('empty');td.classList.add('filled');}
+      }
+      // After paint, size the span
+      requestAnimationFrame(()=>resizeSpan(span,block,rowId));
+    });
+  });
+  attachDragHandles();
+}
+
+function resizeSpan(span,block,rowId){
+  const startTd=document.getElementById(`brtd-${rowId}-${block.start}`);
+  const endTd=document.getElementById(`brtd-${rowId}-${block.end-1}`);
+  if(!startTd||!endTd)return;
+  const startRect=startTd.getBoundingClientRect();
+  const endRect=endTd.getBoundingClientRect();
+  const tableRect=startTd.closest('table').getBoundingClientRect();
+  const left=startRect.left-tableRect.left;
+  const width=endRect.right-startRect.left;
+  // Position span absolutely relative to the table
+  span.style.position='fixed';
+  span.style.left=startRect.left+'px';
+  span.style.top=startRect.top+'px';
+  span.style.width=width+'px';
+  span.style.height=startRect.height+'px';
+  span.style.zIndex='10';
+  span.style.pointerEvents='all';
+}
+
+// Simpler approach: use a ResizeObserver-free technique — absolute within table container
+function renderBlocksSimple(){
+  ['chord','bass'].forEach(rowId=>{
+    for(let s=0;s<STEPS;s++){
+      const td=document.getElementById(`brtd-${rowId}-${s}`);
+      if(td){
+        td.innerHTML='';
+        td.classList.remove('filled');
+        td.classList.add('empty');
+        // fully reset all inline styles so deleted blocks don't leave colour behind
+        td.style.cssText='';
+        td.style.position='relative'; // keep for drag handle
+      }
+    }
+
+    (blocks[rowId]||[]).forEach(block=>{
+      const colorCls=rowId==='chord'?chordColorClass(block.name):bassColorClass(block.name);
+      // Color each cell in block, show name only in first
+      for(let s=block.start;s<block.end;s++){
+        const td=document.getElementById(`brtd-${rowId}-${s}`);
+        if(!td)continue;
+        td.classList.remove('empty');td.classList.add('filled');
+        // set background color based on class
+        const colors={
+          'chord-fm': {bg:'#e8d8f0',border:'#c0a0d8',text:'#8b4aac'},
+          'chord-bbm':{bg:'#fce8c0',border:'#e8c060',text:'#c87800'},
+          'chord-cm': {bg:'#fdf0b0',border:'#d4c030',text:'#a89000'},
+          'chord-custom':{bg:'#d8e8ff',border:'#90b8e8',text:'#1a4a8a'},
+          'bass-custom':{bg:'#f0e0c8',border:'#c09060',text:'#6b3a1a'},
+        };
+        const c=colors[colorCls]||colors['chord-custom'];
+        td.style.background=c.bg;
+        td.style.borderTop=`1.5px solid ${c.border}`;
+        td.style.borderBottom=`1.5px solid ${c.border}`;
+        if(s===block.start)td.style.borderLeft=`1.5px solid ${c.border}`;
+        if(s===block.end-1)td.style.borderRight=`1.5px solid ${c.border}`;
+        td.style.padding='0';
+
+        if(s===block.start){
+          // label cell
+          const inner=document.createElement('div');
+          inner.style.cssText=`display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;font-weight:700;color:${c.text};user-select:none;`;
+          inner.textContent=block.name;
+          td.appendChild(inner);
+        }
+        if(s===block.end-1){
+          // drag handle
+          const handle=document.createElement('div');
+          handle.className='block-drag-handle';
+          handle.dataset.row=rowId;
+          handle.dataset.start=block.start;
+          handle.style.cssText=`position:absolute;right:0;top:0;bottom:0;width:10px;cursor:col-resize;background:rgba(0,0,0,.15);z-index:5;`;
+          td.style.position='relative';
+          td.appendChild(handle);
+        }
+      }
+    });
+  });
+  attachDragHandles();
+}
+
+function attachDragHandles(){
+  document.querySelectorAll('.block-drag-handle').forEach(handle=>{
+    handle.onmousedown=dragStart;
+    handle.ontouchstart=dragStartTouch;
+  });
+}
+
+let dragState=null;
+function dragStart(e){
+  e.preventDefault();
+  const rowId=e.currentTarget.dataset.row;
+  const start=parseInt(e.currentTarget.dataset.start);
+  const block=blocks[rowId].find(b=>b.start===start);
+  if(!block)return;
+  dragState={rowId,block,origEnd:block.end};
+  document.addEventListener('mousemove',dragMove);
+  document.addEventListener('mouseup',dragEnd);
+}
+function dragStartTouch(e){
+  e.preventDefault();
+  const rowId=e.currentTarget.dataset.row;
+  const start=parseInt(e.currentTarget.dataset.start);
+  const block=blocks[rowId].find(b=>b.start===start);
+  if(!block)return;
+  dragState={rowId,block,origEnd:block.end};
+  document.addEventListener('touchmove',dragMoveTouch,{passive:false});
+  document.addEventListener('touchend',dragEnd);
+}
+function cellFromPoint(x,y,rowId){
+  for(let s=0;s<STEPS;s++){
+    const td=document.getElementById(`brtd-${rowId}-${s}`);
+    if(!td)continue;
+    const r=td.getBoundingClientRect();
+    if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return s;
+  }
+  return -1;
+}
+function dragMove(e){
+  if(!dragState)return;
+  const {rowId,block}=dragState;
+  const newEnd=cellFromPoint(e.clientX,e.clientY,rowId);
+  if(newEnd<0)return;
+  const proposed=newEnd+1;
+  if(proposed<=block.start)return;
+  // Check no overlap with other blocks
+  const overlaps=blocks[rowId].some(b=>b!==block&&b.start<proposed&&b.end>block.start);
+  if(!overlaps){block.end=proposed;renderBlocksSimple();}
+}
+function dragMoveTouch(e){
+  if(!dragState)return;
+  e.preventDefault();
+  const t=e.touches[0];
+  const {rowId,block}=dragState;
+  const newEnd=cellFromPoint(t.clientX,t.clientY,rowId);
+  if(newEnd<0)return;
+  const proposed=newEnd+1;
+  if(proposed<=block.start)return;
+  const overlaps=blocks[rowId].some(b=>b!==block&&b.start<proposed&&b.end>block.start);
+  if(!overlaps){block.end=proposed;renderBlocksSimple();}
+}
+function dragEnd(){
+  dragState=null;
+  document.removeEventListener('mousemove',dragMove);
+  document.removeEventListener('mouseup',dragEnd);
+  document.removeEventListener('touchmove',dragMoveTouch);
+  document.removeEventListener('touchend',dragEnd);
+  renderBlocksSimple();
+}
+function removeBlock(rowId,block){
+  blocks[rowId]=blocks[rowId].filter(b=>b!==block);
+}
+
+/* ══════════════════════════════════════
+   CHORD INPUT MODAL
+══════════════════════════════════════ */
+let chordModalCtx={rowId:null,step:null};
+function openChordModal(rowId,step){
+  chordModalCtx={rowId,step};
+  document.getElementById('chord-modal-title').textContent=rowId==='chord'?'Afegir acord':'Afegir nota de baix';
+  document.getElementById('chord-modal-input').value='';
+  document.getElementById('chord-modal-bg').classList.add('open');
+  setTimeout(()=>document.getElementById('chord-modal-input').focus(),50);
+}
+function closeChordModal(){document.getElementById('chord-modal-bg').classList.remove('open');}
+function confirmChordModal(){
+  const name=document.getElementById('chord-modal-input').value.trim();
+  if(!name){closeChordModal();return;}
+  const {rowId,step}=chordModalCtx;
+  // Find where next block starts (or STEPS)
+  const rowBlocks=blocks[rowId]||[];
+  const nextBlock=rowBlocks.filter(b=>b.start>step).sort((a,b)=>a.start-b.start)[0];
+  const maxEnd=nextBlock?nextBlock.start:STEPS;
+  // Default: 4 steps (1 beat), capped at maxEnd
+  const end=Math.min(step+4,maxEnd);
+  if(end>step){
+    blocks[rowId].push({start:step,end,name});
+    renderBlocksSimple();
+  }
+  closeChordModal();
+}
+document.getElementById('chord-modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget)closeChordModal();});
+document.getElementById('chord-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')confirmChordModal();});
+
+/* ══════════════════════════════════════
+   STEP INDICATOR
+══════════════════════════════════════ */
+function buildIndicator(){
+  const ind=document.getElementById('step-indicator');
+  for(let i=0;i<STEPS;i++){
+    const d=document.createElement('div');
+    d.className='step-dot';d.setAttribute('data-s',i);
+    ind.appendChild(d);
+  }
+}
+
+/* ══════════════════════════════════════
+   ESTRUCTURA MODAL
+══════════════════════════════════════ */
+let modalDefCls='';
+function openModal(label,cls){
+  modalDefCls=cls;
+  document.getElementById('modal-name').value=label;
+  document.getElementById('modal-title').textContent=label?`Afegir: ${label}`:'Afegir secció';
+  document.getElementById('modal-bg').classList.add('open');
+  setTimeout(()=>document.getElementById('modal-name').focus(),50);
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function confirmModal(){
+  const name=document.getElementById('modal-name').value.trim();
+  const dur=parseInt(document.getElementById('modal-dur').value);
+  if(!name){alert('Escriu un nom per a la secció.');return;}
+  estructuraItems.push({label:name,cls:modalDefCls,dur});
+  renderEstructura();closeModal();
+}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.getElementById('modal-name').addEventListener('keydown',e=>{if(e.key==='Enter')confirmModal();});
+
+let estructuraItems=[];
+function renderEstructura(){
+  const grid=document.getElementById('estructura-grid');
+  grid.innerHTML='';
+  estructuraItems.forEach((item,i)=>{
+    const wrap=document.createElement('div');wrap.className='bloque-wrap';
+    wrap.innerHTML=`<div class="bloque-box ${item.cls}" title="Clic per eliminar">${item.label} <span class="bloque-dur">${item.dur}c</span></div><span class="bloque-label">${i+1}</span>`;
+    wrap.querySelector('.bloque-box').addEventListener('click',()=>{estructuraItems.splice(i,1);renderEstructura();});
+    grid.appendChild(wrap);
+  });
+  const add=document.createElement('div');add.className='add-bloque';add.textContent='+';
+  add.onclick=()=>openModal('','');grid.appendChild(add);
+}
+
+/* ══════════════════════════════════════
+   SAVE / LOAD / EXPORT
+══════════════════════════════════════ */
+const EF_KEYS=[['lpf',['moment','obs']],['hpf',['moment','obs']],['delay',['moment','obs']],['reverb',['moment','obs']]];
+
+function gatherData(){
+  const efectes={};
+  EF_KEYS.forEach(([ef,keys])=>{
+    efectes[ef]={};
+    keys.forEach(k=>{const el=document.getElementById(`${ef}-${k}`);efectes[ef][k]=el?el.value:'';});
+  });
+  return {
+    grup:document.getElementById('inp-grup').value,
+    estructura:estructuraItems,
+    seqState:JSON.parse(JSON.stringify(seqState)),
+    blocks:JSON.parse(JSON.stringify(blocks)),
+    efectes,
+    notes:document.getElementById('notes-area').value,
+    ts:new Date().toISOString(),
+  };
+}
+
+function applyData(d){
+  if(d.grup)document.getElementById('inp-grup').value=d.grup;
+  if(d.estructura){estructuraItems=d.estructura;renderEstructura();}
+  if(d.seqState){
+    DRUM_ROWS.forEach(row=>{
+      if(d.seqState[row.id]){
+        seqState[row.id]=d.seqState[row.id];
+        d.seqState[row.id].forEach((on,s)=>{
+          if(on){const b=document.querySelector(`button[data-inst="${row.id}"][data-step="${s}"]`);if(b)b.classList.add('on',row.cls);}
+        });
+      }
+    });
+  }
+  if(d.blocks){blocks=d.blocks;renderBlocksSimple();}
+  if(d.efectes){
+    EF_KEYS.forEach(([ef,keys])=>{
+      if(d.efectes[ef])keys.forEach(k=>{const el=document.getElementById(`${ef}-${k}`);if(el&&d.efectes[ef][k]!==undefined)el.value=d.efectes[ef][k];});
+    });
+  }
+  if(d.notes)document.getElementById('notes-area').value=d.notes;
+}
+
+function saveData(){
+  const data=gatherData();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`urras_${(data.grup||'grup').replace(/\s+/g,'_')}.json`;a.click();
+}
+function loadData(){document.getElementById('file-input').click();}
+function onFileLoad(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{try{applyData(JSON.parse(e.target.result));}catch{alert('Error llegint el fitxer.');}};
+  reader.readAsText(file);event.target.value='';
+}
+
+function exportar(){
+  const data=gatherData();
+  if(!data.grup){alert('Escriu el nom del grup abans de lliurar.');return;}
+
+  const colorsMap={'chord-fm':{bg:'#e8d8f0',text:'#8b4aac'},'chord-bbm':{bg:'#fce8c0',text:'#c87800'},'chord-cm':{bg:'#fdf0b0',text:'#a89000'},'chord-custom':{bg:'#d8e8ff',text:'#1a4a8a'},'bass-custom':{bg:'#f0e0c8',text:'#6b3a1a'}};
+
+  const beatHdr=Array.from({length:STEPS},(_,s)=>{
+    const lbl=stepLabel(s);
+    const pos=s%16;
+    const isBeat=pos%4===0;
+    const isSep=s===16;
+    const isMidSep=!isSep&&s>0&&pos>0&&pos%4===0;
+    return `<th style="padding:3px 2px;border:.5px solid #eee;font-size:9px;font-weight:${isBeat?'700':'400'};color:${isBeat?'#222':'#aaa'};background:#fafafa;${isSep?'border-left:2.5px solid #666;':isMidSep?'border-left:1.5px solid #bbb;':''}">${lbl}</th>`;
+  }).join('');
+
+  const drumHtml=DRUM_ROWS.map(row=>{
+    const lc=row.cls==='kick'?'#2a5a9a':row.cls==='snare'?'#7a3010':'#444';
+    const cells=data.seqState[row.id].map((on,s)=>{
+      const bg=on?(row.cls==='kick'?'#b8cee8':row.cls==='snare'?'#e8c8b0':'#ccc'):'white';
+      const pos=s%16;const isSep=s===16;const isMidSep=!isSep&&s>0&&pos>0&&pos%4===0;
+      return `<td style="border:.5px solid #eee;padding:3px 2px;background:${bg};text-align:center;${isSep?'border-left:2.5px solid #666;':isMidSep?'border-left:1.5px solid #bbb;':''}">${on?'●':''}</td>`;
+    }).join('');
+    const lbl2=row.cls==='kick'?'Bombo':row.cls==='snare'?'Caixa':'Hi-hat';return `<tr><td style="padding:4px 8px;border:.5px solid #eee;font-size:11px;font-weight:700;color:${lc};background:#fafafa;white-space:nowrap">${lbl2}</td>${cells}</tr>`;
+  }).join('');
+
+  function blockRowHtml(rowId,label,labelColor){
+    // Build cell array
+    const cells=[];
+    const rowBlocks=data.blocks[rowId]||[];
+    let s=0;
+    while(s<STEPS){
+      const b=rowBlocks.find(blk=>blk.start===s);
+      if(b){
+        const cls=rowId==='chord'?chordColorClass(b.name):'bass-custom';
+        const c=colorsMap[cls]||colorsMap['chord-custom'];
+        const len=b.end-b.start;
+        const pos=s%16;const isSep=s===16;const isMidSep=!isSep&&s>0&&pos>0&&pos%4===0;
+        cells.push(`<td colspan="${len}" style="border:.5px solid #eee;padding:3px 6px;background:${c.bg};font-size:11px;font-weight:700;color:${c.text};text-align:center;${isSep?'border-left:2.5px solid #666;':isMidSep?'border-left:1.5px solid #bbb;':''}">${b.name}</td>`);
+        s+=len;
+      } else {
+        const pos=s%16;const isSep=s===16;const isMidSep=!isSep&&s>0&&pos>0&&pos%4===0;
+        cells.push(`<td style="border:.5px solid #eee;background:white;${isSep?'border-left:2.5px solid #666;':isMidSep?'border-left:1.5px solid #bbb;':''}"></td>`);
+        s++;
+      }
+    }
+    return `<tr><td style="padding:4px 8px;border:.5px solid #eee;font-size:11px;font-weight:700;color:${labelColor};background:#fafafa;white-space:nowrap">${label}</td>${cells.join('')}</tr>`;
+  }
+
+  const estructuraHtml=estructuraItems.length
+    ?estructuraItems.map((it,i)=>`<span style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:5px;border:1.5px solid #ccc;font-size:12px;font-weight:700;margin:3px">${i+1}. ${it.label} <span style="font-weight:400;opacity:.6">${it.dur}c</span></span>`).join('')
+    :'<em style="color:#aaa;font-size:12px">Cap secció definida</em>';
+
+  const efHtml=[['lpf','⬇ LPF'],['hpf','⬆ HPF'],['delay','↩ Delay'],['reverb','〜 Reverb']].map(([id,name])=>{
+    const ef=data.efectes[id]||{};
+    return `<tr><td style="padding:5px 8px;border:1px solid #eee;font-size:11px;font-weight:700">${name}</td><td style="padding:5px 8px;border:1px solid #eee;font-size:11px">${ef.moment||''}</td><td style="padding:5px 8px;border:1px solid #eee;font-size:11px">${ef.obs||''}</td></tr>`;
+  }).join('');
+
+  const html=`<!DOCTYPE html><html lang="ca"><head><meta charset="UTF-8"/><title>Lliurament Urras — ${data.grup}</title></head>
+<body style="font-family:'Segoe UI',sans-serif;padding:28px 32px;max-width:1200px;margin:0 auto;color:#1a1a1a">
+<h1 style="font-size:20px;font-weight:700;border-bottom:2px solid #1a1a1a;padding-bottom:10px;margin-bottom:14px">Fitxa · <em style="font-weight:400">Urras</em> — Adala</h1>
+<p style="font-size:13px;color:#555;margin-bottom:18px"><strong>Grup:</strong> ${data.grup}</p>
+<h2 style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Estructura</h2>
+<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:18px">${estructuraHtml}</div>
+<h2 style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Seqüenciador — 2 compassos · 32 semicorxeres</h2>
+<div style="overflow-x:auto;margin-bottom:18px">
+<table style="border-collapse:collapse;min-width:800px">
+<thead><tr><th style="padding:3px 8px;border:.5px solid #eee;font-size:10px;background:#fafafa;text-align:left">Track</th>${beatHdr}</tr></thead>
+<tbody>
+${drumHtml}
+<tr><td colspan="${STEPS+1}" style="height:4px;background:#f5f5f5;border:none"></td></tr>
+${blockRowHtml('chord','Acords','#1a4a8a')}
+${blockRowHtml('bass','Baix','#6b3a1a')}
+</tbody></table></div>
+<h2 style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Efectes globals</h2>
+<table style="border-collapse:collapse;margin-bottom:18px;width:auto">
+<thead><tr><th style="padding:5px 8px;border:1px solid #eee;background:#fafafa;font-size:11px;text-align:left">Efecte</th><th style="padding:5px 8px;border:1px solid #eee;background:#fafafa;font-size:11px;text-align:left">Moment</th><th style="padding:5px 8px;border:1px solid #eee;background:#fafafa;font-size:11px;text-align:left">Observació</th></tr></thead>
+<tbody>${efHtml}</tbody></table>
+<h2 style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Notes</h2>
+<div style="border:1px solid #e0e0e0;border-radius:6px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;min-height:60px">${data.notes||''}</div>
+</body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`lliurament_urras_${(data.grup||'grup').replace(/\s+/g,'_')}.html`;a.click();
+}
+
+/* ══ INIT ══ */
+buildTable();
+buildIndicator();
+renderEstructura();
+renderBlocksSimple();
+</script>
+</body>
+</html>
